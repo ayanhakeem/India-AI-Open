@@ -1,0 +1,35 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real-time cricket match centre monorepo",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace=@krikbuzz/shared && npm run build --workspace=@krikbuzz/api && npm run build --workspace=@krikbuzz/web",
+    "build:shared": "npm run build --workspace=@krikbuzz/shared",
+    "build:api": "npm run build --workspace=@krikbuzz/api",
+    "build:web": "npm run build --workspace=@krikbuzz/web",
+    "dev:api": "npm run dev --workspace=@krikbuzz/api",
+    "dev:web": "npm run dev --workspace=@krikbuzz/web",
+    "test": "npm run test --workspace=@krikbuzz/shared && npm run test --workspace=@krikbuzz/api",
+    "test:shared": "npm run test --workspace=@krikbuzz/shared",
+    "test:api": "npm run test --workspace=@krikbuzz/api",
+    "typecheck": "npm run typecheck --workspace=@krikbuzz/shared && npm run typecheck --workspace=@krikbuzz/api && npm run typecheck --workspace=@krikbuzz/web",
+    "db:generate": "npm run db:generate --workspace=@krikbuzz/api",
+    "db:push": "npm run db:push --workspace=@krikbuzz/api",
+    "db:migrate": "npm run db:migrate --workspace=@krikbuzz/api",
+    "db:seed": "npm run db:seed --workspace=@krikbuzz/api",
+    "fanout": "npx tsx scripts/fanout-test.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
