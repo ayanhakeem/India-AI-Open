@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='dark'] {
+  --bg: #0b1020;
+  --surface: #141b2e;
+  --surface-2: #1b243c;
+  --border: rgba(255, 255, 255, 0.09);
+  --text: #f3f6ff;
+  --text-muted: #98a4c2;
+  --shimmer-from: rgba(255, 255, 255, 0.04);
+  --shimmer-mid: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme='light'] {
+  --bg: #f2f5fa;
+  --surface: #ffffff;
+  --surface-2: #e9eef7;
+  --border: rgba(11, 16, 32, 0.1);
+  --text: #0b1020;
+  --text-muted: #4c5875;
+  --shimmer-from: rgba(11, 16, 32, 0.05);
+  --shimmer-mid: rgba(11, 16, 32, 0.12);
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.shimmer-bar {
+  background: linear-gradient(
+    90deg,
+    var(--shimmer-from) 25%,
+    var(--shimmer-mid) 50%,
+    var(--shimmer-from) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-bar,
+  .animate-pulseLive,
+  .animate-wicketFlash {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2px solid #c6f432;
+  outline-offset: 2px;
+}
