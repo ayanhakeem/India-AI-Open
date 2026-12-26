@@ -1,0 +1,6 @@
+{
+  "installCommand": "cd ../.. && npm install --no-audit --no-fund",
+  "buildCommand": "cd ../.. && npm run build --workspace=@krikbuzz/shared && npm run build --workspace=@krikbuzz/web",
+  "outputDirectory": ".next",
+  "framework": "nextjs"
+}
