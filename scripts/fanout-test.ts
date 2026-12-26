@@ -114,9 +114,11 @@ async function runLoadTest(wsBaseUrl: string, apiBaseUrl: string, triggerBall?: 
   );
   console.log(`[fanout] All ${CLIENTS} clients connected.`);
 
-  // Wait or trigger balls; drop first DROPPED_CLIENTS mid-run and reconnect later
+  // Wait or trigger balls; drop first DROPPED_CLIENTS mid-run and reconnect before the end
+  const dropAt = Math.max(1, Math.floor(TARGET_BALLS / 3));
+  const reconnectAt = Math.max(dropAt + 1, TARGET_BALLS - 2);
   for (let b = 0; b < TARGET_BALLS; b++) {
-    if (b === 2) {
+    if (b === dropAt) {
       console.log(`[fanout] Dropping ${DROPPED_CLIENTS} clients mid-run to verify replay...`);
       for (let i = 0; i < DROPPED_CLIENTS; i++) {
         clients[i].droppedOnce = true;
@@ -131,7 +133,7 @@ async function runLoadTest(wsBaseUrl: string, apiBaseUrl: string, triggerBall?: 
       await new Promise((r) => setTimeout(r, 2700));
     }
 
-    if (b === 4) {
+    if (b === reconnectAt) {
       console.log(`[fanout] Reconnecting ${DROPPED_CLIENTS} dropped clients with ?since=<lastSeq>...`);
       for (let i = 0; i < DROPPED_CLIENTS; i++) {
         clients[i].reconnected = true;
@@ -140,8 +142,8 @@ async function runLoadTest(wsBaseUrl: string, apiBaseUrl: string, triggerBall?: 
     }
   }
 
-  // Give reconnected clients a moment to finish replay and live flush
-  await new Promise((r) => setTimeout(r, 1200));
+  // Give reconnected clients a moment to finish replay and live flush (extra room for remote DB)
+  await new Promise((r) => setTimeout(r, 3000));
 
   const latestRes = await fetch(`${apiBaseUrl}/api/matches/${MATCH_ID}/balls?since=${startSeq}`);
   const latestData = (await latestRes.json()) as { balls: Array<{ seq: number }> };
